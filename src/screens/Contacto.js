@@ -1,5 +1,14 @@
 import React from 'react';
-import { Alert, Linking, View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import {
+  Alert,
+  Linking,
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  useWindowDimensions
+} from 'react-native';
 import CustomHeader from '../components/CustomHeader';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../theme/colors';
@@ -21,18 +30,32 @@ async function openContactLink(url) {
 }
 
 export default function ContactScreen() {
+  const { width } = useWindowDimensions();
+  const isLargeScreen = width >= 700;
   return (
     <View style={styles.container}>
       <CustomHeader title="Contact" />
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.content,
+          isLargeScreen && styles.contentLarge
+        ]}
+      >
         <Text style={styles.heading}>Let&apos;s Connect!</Text>
         <Text style={styles.subheading}>
           You can find me on social media or reach out directly.
         </Text>
 
-        <View style={styles.grid}>
+        <View style={[
+          styles.grid,
+          isLargeScreen && styles.gridLarge
+        ]}>
           <TouchableOpacity
-            style={[styles.contactCard, !CONTACT_LINKS.github && styles.disabledContactCard]}
+            style={[
+              styles.contactCard,
+              isLargeScreen && styles.contactCardLarge,
+              !CONTACT_LINKS.github && styles.disabledContactCard
+            ]}
             onPress={() => openContactLink(CONTACT_LINKS.github)}
             disabled={!CONTACT_LINKS.github}
             accessibilityRole="link"
@@ -45,7 +68,11 @@ export default function ContactScreen() {
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.contactCard, !CONTACT_LINKS.linkedin && styles.disabledContactCard]}
+            style={[
+              styles.contactCard,
+              isLargeScreen && styles.contactCardLarge,
+              !CONTACT_LINKS.linkedin && styles.disabledContactCard
+            ]}
             onPress={() => openContactLink(CONTACT_LINKS.linkedin)}
             disabled={!CONTACT_LINKS.linkedin}
             accessibilityRole="link"
@@ -58,7 +85,11 @@ export default function ContactScreen() {
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.contactCard, !CONTACT_LINKS.email && styles.disabledContactCard]}
+            style={[
+              styles.contactCard,
+              isLargeScreen && styles.contactCardLarge,
+              !CONTACT_LINKS.email && styles.disabledContactCard
+            ]}
             onPress={() => openContactLink(`mailto:${CONTACT_LINKS.email}`)}
             disabled={!CONTACT_LINKS.email}
             accessibilityRole="link"
@@ -77,7 +108,10 @@ export default function ContactScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.screenBackground },
-  content: { padding: 20 },
+  content: {
+    padding: 20,
+    width: '100%',
+  },
   heading: { fontSize: 24, fontWeight: '800', color: COLORS.textPrimary },
   subheading: { fontSize: 14, color: COLORS.textSecondary, marginTop: 4, marginBottom: 24 },
   grid: { gap: 12 },
@@ -93,4 +127,16 @@ const styles = StyleSheet.create({
   cardTitle: { fontSize: 15, fontWeight: '700', color: COLORS.textPrimary },
   cardHandle: { fontSize: 13, color: COLORS.textSecondary },
   disabledContactCard: { opacity: 0.65 },
+  gridLarge: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    maxWidth: 1000,
+    width: '100%',
+    alignSelf: 'center',
+  },
+  contactCardLarge: {
+    width: '48%',
+  }, 
 });

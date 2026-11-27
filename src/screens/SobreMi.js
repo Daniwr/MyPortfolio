@@ -1,5 +1,15 @@
 import React from 'react';
-import { ActivityIndicator, Alert, Platform, View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import {
+  ActivityIndicator,
+  Alert,
+  Platform,
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  useWindowDimensions
+} from 'react-native';
 import CustomHeader from '../components/CustomHeader';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { COLORS } from '../theme/colors';
@@ -11,6 +21,9 @@ const CV_PDF = require('../components/CV_Doustan_Mireles.pdf');
 
 export default function AboutMeScreen() {
   const [processing, setProcessing] = React.useState(null);
+
+  const { width } = useWindowDimensions();
+  const isLargeScreen = width >= 700;
 
   const handleCvAction = async (action) => {
     setProcessing(action);
@@ -70,10 +83,18 @@ export default function AboutMeScreen() {
   return (
     <View style={styles.container}>
       <CustomHeader title="About Me" />
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.content,
+          isLargeScreen && styles.contentLarge
+        ]}
+      >
         
         {/* My Profile */}
-        <View style={styles.card}>
+        <View style={[
+          styles.card,
+          isLargeScreen && styles.cardLarge
+        ]}>
           <View style={styles.cardHeader}>
             <View style={styles.textContainer}>
               <Text style={styles.cardTitle}>My Profile</Text>
@@ -86,7 +107,10 @@ export default function AboutMeScreen() {
         </View>
 
         {/* My Goal */}
-        <View style={styles.cardRow}>
+        <View style={[
+          styles.cardRow,
+          isLargeScreen && styles.cardLarge
+        ]}>
           <Ionicons name="bullseye" size={36} color={COLORS.primaryBlue} style={styles.iconLeft} />
           <View style={styles.textContainer}>
             <Text style={styles.cardTitle}>My Goal</Text>
@@ -97,7 +121,10 @@ export default function AboutMeScreen() {
         </View>
 
         {/* Education */}
-        <View style={styles.cardRow}>
+        <View style={[
+          styles.cardRow,
+          isLargeScreen && styles.cardLarge
+        ]}>
           <Ionicons name="school" size={36} color={COLORS.primaryBlue} style={styles.iconLeft} />
           <View style={styles.textContainer}>
             <Text style={styles.cardTitle}>Education</Text>
@@ -110,7 +137,10 @@ export default function AboutMeScreen() {
           </View>
         </View>
 
-        <View style={styles.cvCard}>
+        <View style={[
+          styles.cvCard,
+          isLargeScreen && styles.cardLarge
+        ]}>
           <Text style={styles.cardTitle}>My CV</Text>
           <Text style={styles.cardDescription}>View my resume or download.</Text>
           <TouchableOpacity
@@ -156,7 +186,11 @@ export default function AboutMeScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.screenBackground },
-  content: { padding: 16 },
+  content: {
+    padding: 16,
+    width: '100%',
+    alignItems: 'center',
+  },
   card: {
     backgroundColor: COLORS.cardBackground,
     borderRadius: 16,
@@ -208,4 +242,17 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   downloadButtonText: { color: COLORS.primaryBlue },
+    contentLarge: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    maxWidth: 1000,
+    width: '100%',
+    alignSelf: 'center',
+  },
+
+  cardLarge: {
+    width: '48%',
+  },
 });

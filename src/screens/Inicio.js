@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { Image, View, Text, StyleSheet, ScrollView, TouchableOpacity, } from 'react-native';
 import CustomHeader from '../components/CustomHeader';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../theme/colors';
